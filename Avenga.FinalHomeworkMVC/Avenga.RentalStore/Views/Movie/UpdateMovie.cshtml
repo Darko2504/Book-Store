@@ -1,0 +1,63 @@
+﻿@model UpsertDto
+@{
+    var managerIdStr = Context.Request.Query["managerId"].ToString();
+    int managerId = 0;
+    int.TryParse(managerIdStr, out managerId);
+    bool managerIsLoggedIn = managerId > 0;
+}
+
+@if (!managerIsLoggedIn)
+{
+    <div class="alert alert-danger">You must be logged in as a manager to update movies.</div>
+}
+else
+{
+    <h2>Update Movie</h2>
+    <form asp-action="UpdateMovie" asp-route-managerId="@managerId" method="post">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" name="Title" value="@Model.Title" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Genre</label>
+            <select class="form-control" name="Genre">
+                @foreach (var genre in Enum.GetValues(typeof(Avenga.RentalStore.Services.Enums.Genre)))
+                {
+                    <option value="@genre" selected="@(genre.Equals(Model.Genre) ? "selected" : null)">@genre</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Language</label>
+            <select class="form-control" name="Language">
+                @foreach (var lang in Enum.GetValues(typeof(Avenga.RentalStore.Services.Enums.Language)))
+                {
+                    <option value="@lang" selected="@(lang.Equals(Model.Language) ? "selected" : null)">@lang</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Release Date</label>
+            <input type="date" class="form-control" name="ReleaseDate" value="@Model.ReleaseDate.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Length (hh:mm)</label>
+            <input type="text" class="form-control" name="Length" value="@Model.Length.ToString(@"hh\:mm")" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Age Restriction</label>
+            <input type="number" class="form-control" name="AgeRestriction" value="@Model.AgeRestriction" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" name="Quantity" value="@Model.Quantity" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Is Available</label>
+            <input type="checkbox" name="IsAvailable" @(Model.IsAvailable ? "checked" : "") />
+        </div>
+       
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+}
