@@ -1,4 +1,4 @@
-@{
+﻿@{
     ViewData["Title"] = "Login";
     var error = ViewBag.Error as string;
 }
@@ -8,7 +8,7 @@
 {
     <div class="alert alert-danger">@error</div>
 }
-<form asp-action="Login" method="post">
+<form asp-action="Login" asp-controller="User" method="post">
     <div class="mb-3">
         <label for="cardNumber" class="form-label">Card Number</label>
         <input type="text" class="form-control" id="cardNumber" name="cardNumber" required />

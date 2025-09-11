@@ -9,6 +9,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Avenga.RentalStore.DataAccess\Avenga.RentalStore.DataAccess.csproj" />
     <ProjectReference Include="..\Avenga.RentalStore.Domain\Avenga.RentalStore.Domain.csproj" />
+    <ProjectReference Include="..\Avenga.RentalStore.Dtos\Avenga.RentalStore.Dtos.csproj" />
+    <ProjectReference Include="..\Avenga.RentalStore.Mappers\Avenga.RentalStore.Mappers.csproj" />
   </ItemGroup>
 
 </Project>

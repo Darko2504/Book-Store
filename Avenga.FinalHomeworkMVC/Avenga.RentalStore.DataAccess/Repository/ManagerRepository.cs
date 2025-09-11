@@ -18,20 +18,19 @@ namespace Avenga.RentalStore.DataAccess.Repository
         public void Create(Movie entity)
         {
             _db.Movies.Add(entity);
-            _db.SaveChanges();  
         }
 
         public void Delete(int id)
         {
             var movie = _db.Movies.FirstOrDefault(x => x.Id == id);
             _db.Movies.Remove(movie);
-            _db.SaveChanges();
         }
 
         public Manager getManagerByPassword(string password)
         {
             return _db.Managers.FirstOrDefault(x => x.ManagerPassword == password);
         }
+
 
         public void Update(Movie entity)
         {
@@ -41,7 +40,6 @@ namespace Avenga.RentalStore.DataAccess.Repository
                 _db.Entry(trackedMovie).State = Microsoft.EntityFrameworkCore.EntityState.Detached;
             }
             _db.Movies.Update(entity);
-            _db.SaveChanges();
         }
 
 

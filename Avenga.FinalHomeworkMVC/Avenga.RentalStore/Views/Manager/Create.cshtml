@@ -13,7 +13,7 @@
 else
 {
     <h2>Create Movie</h2>
-    <form asp-action="Create" asp-route-managerId="@managerId" method="post" enctype="multipart/form-data">
+    <form asp-action="Create" asp-route-managerId="@managerId" asp-controller="Manager" method="post" enctype="multipart/form-data">
         <div class="mb-3">
             <label class="form-label">Title</label>
             <input type="text" class="form-control" name="Title" required />
@@ -58,7 +58,7 @@ else
         </div>
         <div class="mb-3">
             <label class="form-label">Movie Image</label>
-            <input type="file" class="form-control" name="ImageFile" accept="image/*" />
+            <input type="file" class="form-control" name="imageFile" accept="image/*" />
         </div>
         <button type="submit" class="btn btn-success">Create</button>
     </form>

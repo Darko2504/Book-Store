@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Avenga.RentalStore.DataAccess.Repository
 {
-    public class MovieRepository : IRepository<Movie>
+    public class MovieRepository : IMovieRepository
     {
         private readonly ApplicationDbContext _db;
 
@@ -20,7 +20,6 @@ namespace Avenga.RentalStore.DataAccess.Repository
         public void Create(Movie entity)
         {
             _db.Movies.Add(entity);
-            _db.SaveChanges();
         }
 
         public void Delete(int id)
@@ -30,7 +29,6 @@ namespace Avenga.RentalStore.DataAccess.Repository
             if (movie != null)
             {
                 _db.Movies.Remove(movie);
-                _db.SaveChanges();
             }
         }
 
@@ -47,7 +45,6 @@ namespace Avenga.RentalStore.DataAccess.Repository
         public void Update(Movie entity)
         {
             _db.Movies.Update(entity);
-            _db.SaveChanges();
         }
        
         

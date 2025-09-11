@@ -1,26 +1,21 @@
-﻿using Avenga.RentalStore.DataAccess.Repository;
+﻿using Avenga.RentalStore.DataAccess.UoW;
 using Avenga.RentalStore.Domain;
 using Avenga.RentalStore.Services.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Avenga.RentalStore.Services.Services
 {
     public class UserService : IUserService
     {
-        private readonly IUserRepository _userRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UserService(IUserRepository userRepository)
+        public UserService(IUnitOfWork unitOfWork)
         {
-            _userRepository = userRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public User GetUserByCardNumber(string cardNumber)
         {
-            return _userRepository.GetUserByCardNumber(cardNumber);
+            return _unitOfWork.User.GetUserByCardNumber(cardNumber);
         }
     }
 }

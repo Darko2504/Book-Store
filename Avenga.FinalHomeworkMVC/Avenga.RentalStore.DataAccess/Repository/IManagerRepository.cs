@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Avenga.RentalStore.DataAccess.Repository
 {
-    public interface IManagerRepository
+    public interface IManagerRepository 
     {
         void Create(Movie entity);
         void Update(Movie entity);

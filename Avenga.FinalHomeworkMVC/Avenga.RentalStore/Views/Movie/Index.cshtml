@@ -16,21 +16,21 @@
     <h2 class="mb-4">Available Movies</h2>
     @if (managerId > 0)
     {
-        <form asp-controller="Movie" asp-action="Logout" method="post" class="d-inline mb-5">
+        <form asp-controller="Manager" asp-action="Logout" method="post" class="d-inline mb-5">
             <button type="submit" class="btn btn-danger">Logout</button>
         </form>
         
     }
     @if (userId > 0)
     {
-        <form asp-controller="Movie" asp-action="Logout" method="post" class="d-inline mb-5">
+        <form asp-controller="User" asp-action="Logout" method="post" class="d-inline mb-5">
             <button type="submit" class="btn btn-danger">Logout</button>
         </form>
-        <a asp-controller="Movie" asp-action="Return" asp-route-userId="@userId" class="btn btn-info mb-3 ms-2">My Rentals</a>
+        <a asp-controller="User" asp-action="Return" asp-route-userId="@userId" class="btn btn-info mb-3 ms-2">My Rentals</a>
     }
     @if (ManagerIsLoggedIn)
     {
-        <a asp-controller="Movie" asp-action="Create" asp-route-managerId="@managerId" class="btn btn-success mb-3">Create Movie</a>
+        <a asp-controller="Manager" asp-action="Create" asp-route-managerId="@managerId" class="btn btn-success mb-3">Create Movie</a>
     }
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
         @foreach (var movie in Model)
@@ -62,7 +62,7 @@
                             }
                             else
                             {
-                                <form asp-controller="Movie" asp-action="Rent" method="post" class="w-50">
+                                <form asp-controller="User" asp-action="Rent" method="post" class="w-50">
                                     <input type="hidden" name="movieId" value="@movie.Id" />
                                     <input type="hidden" name="userId" value="@userId" />
                                     <button type="submit" class="btn btn-primary w-100">Rent</button>
@@ -71,10 +71,10 @@
                         </div>
                         @if (ManagerIsLoggedIn)
                         {
-                            <a asp-controller="Movie" asp-action="DeleteMovie" asp-route-id="@movie.Id" asp-route-managerId="@managerId" class="btn btn-danger w-100 mt-2">
+                            <a asp-controller="Manager" asp-action="DeleteMovie" asp-route-id="@movie.Id" asp-route-managerId="@managerId" class="btn btn-danger w-100 mt-2">
                                 Delete
                             </a>
-                            <a asp-controller="Movie" asp-action="Update" asp-route-id="@movie.Id" asp-route-managerId="@managerId" class="btn btn-warning w-100 mt-2">
+                            <a asp-controller="Manager" asp-action="Update" asp-route-id="@movie.Id" asp-route-managerId="@managerId" class="btn btn-warning w-100 mt-2">
                                 Update
                             </a>
                         }

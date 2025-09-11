@@ -31,7 +31,7 @@
                         <td>@rental.MovieId</td>
                         <td>@rental.RentedOn</td>
                         <td>
-                            <form asp-action="ReturnMovie" asp-controller="Movie" method="post">
+                            <form asp-action="ReturnMovie" asp-controller="User" method="post">
                                 <input type="hidden" name="rentalId" value="@rental.Id" />
                                 <input type="hidden" name="userId" value="@userId" />
                                 <button type="submit" class="btn btn-success">Return</button>
@@ -39,7 +39,7 @@
                         </td>
                     </tr>
                 }
-                
+
             </tbody>
         </table>
     }

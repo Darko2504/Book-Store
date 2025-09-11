@@ -1,66 +1,48 @@
-﻿using Avenga.RentalStore.DataAccess.Repository;
+﻿using Avenga.RentalStore.DataAccess.UoW;
 using Avenga.RentalStore.Domain;
 using Avenga.RentalStore.Services.Dtos;
 using Avenga.RentalStore.Services.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Avenga.RentalStore.Mappers;
+
 
 namespace Avenga.RentalStore.Services.Services
 {
     public class ManagerService : IManagerService
     {
-        private readonly IManagerRepository _managerRepository;
-        public ManagerService(IManagerRepository managerRepository)
+        private readonly IUnitOfWork _unitOfWork;
+
+        public ManagerService(IUnitOfWork unitOfWork)
         {
-            _managerRepository = managerRepository;
+            _unitOfWork = unitOfWork;
         }
 
-        public void Create(UpsertDto entity)
+        // Create movie using mapper
+        public void Create(UpsertDto dto)
         {
-            
-            var movie = new Movie
-            {
-                Id = entity.Id,
-                Title = entity.Title,
-                Genre = entity.Genre,
-                Language = entity.Language,
-                AgeRestriction = entity.AgeRestriction,
-                IsAvailable = entity.IsAvailable,
-                Length = entity.Length,
-                Quantity = entity.Quantity,
-                ImagePath = entity.ImagePath
-            };
-            _managerRepository.Create(movie);
+            var movie = dto.ToEntity(); // <-- MovieMapper converts DTO to entity
+            _unitOfWork.Movie.Create(movie);
+            _unitOfWork.Save();
         }
 
+        // Delete manager
         public void Delete(int id)
         {
-            _managerRepository.Delete(id);
+            _unitOfWork.Movie.Delete(id);
+            _unitOfWork.Save();
         }
 
+        // Get manager by password (no mapping needed, returning entity is fine)
         public Manager GetManagerByPassword(string password)
         {
-           return _managerRepository.getManagerByPassword(password);
+            return _unitOfWork.Manager.getManagerByPassword(password);
         }
 
-        public void Update(UpsertDto entity)
+        // Update movie using mapper
+        public void Update(UpsertDto dto)
         {
-            var movie = new Movie
-            {
-                Id = entity.Id,
-                Title = entity.Title,
-                Genre = entity.Genre,
-                Language = entity.Language,
-                AgeRestriction = entity.AgeRestriction,
-                IsAvailable = entity.IsAvailable,
-                Length = entity.Length,
-                Quantity = entity.Quantity,
-                ImagePath = entity.ImagePath
-            };
-            _managerRepository.Update(movie);
+            var movie = dto.ToEntity(); // <-- MovieMapper
+            _unitOfWork.Manager.Update(movie);
+            _unitOfWork.Save();
         }
     }
 }
